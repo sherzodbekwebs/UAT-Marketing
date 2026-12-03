@@ -2,19 +2,19 @@ import { useEffect, useState } from 'react';
 import { links } from './content.js';
 
 const leaflets = [
-  { slug: 'tent-110-3', title: 'Tentli yarim tirkama', detail: '110 m³ · 3 o‘qli', pages: 2, category: 'YARIM TIRKAMA' },
-  { slug: 'tent-110-4', title: 'Tentli yarim tirkama', detail: '110 m³ · 4 o‘qli', pages: 2, category: 'YARIM TIRKAMA' },
-  { slug: 'tent-92m3-3axle', title: 'Tentli yarim tirkama', detail: '92 m³ · UAT SCG 9226', pages: 2, category: 'YARIM TIRKAMA' },
-  { slug: 'dump-semitrailer', title: 'Yarim tirkama-samosval', detail: '25–27 m³', pages: 2, category: 'SAMOSVAL' },
-  { slug: 'cl-16-dump-trailer', title: 'Tirkama-samosval CL 16', detail: '16 m³ · 20 t', pages: 2, category: 'SAMOSVAL' },
-  { slug: 'grain-35', title: 'Don tashuvchi yarim tirkama', detail: '35 m³', pages: 2, category: 'DON TASHUVCHI' },
-  { slug: 'container-carrier-3axle', title: 'Konteyner tashuvchi', detail: '3 o‘qli', pages: 2, category: 'KONTEYNER TASHUVCHI' },
-  { slug: 'container-carrier-7', title: 'Konteyner tashuvchi yarim tirkama', detail: '30.6 t · 20/40 fut', pages: 2, category: 'KONTEYNER TASHUVCHI' },
-  { slug: 'flatbed-container-carrier', title: 'Bortli konteyner tashuvchi', detail: '26.9 t', pages: 2, category: 'KONTEYNER TASHUVCHI' },
-  { slug: 'x200-chassis', title: 'JAC X200 shassi', detail: '147 ot kuchi', pages: 3, category: 'JAC X200' },
-  { slug: 'x200-bort', title: 'JAC X200 bortli', detail: '147 ot kuchi', pages: 3, category: 'JAC X200' },
-  { slug: 'x200-furgon', title: 'JAC X200 furgonli', detail: '147 ot kuchi', pages: 3, category: 'JAC X200' },
-  { slug: 'x200-tent', title: 'JAC X200 tentli', detail: '147 ot kuchi', pages: 3, category: 'JAC X200' },
+  { slug: 'tent-110-3', title: 'Тентованный полуприцеп', detail: '110 м³ · 3 оси', pages: 2, category: 'ТЕНТОВЫЙ ПОЛУПРИЦЕП' },
+  { slug: 'tent-110-4', title: 'Тентованный полуприцеп', detail: '110 м³ · 4 оси', pages: 2, category: 'ТЕНТОВЫЙ ПОЛУПРИЦЕП' },
+  { slug: 'tent-92m3-3axle', title: 'Тентованный полуприцеп', detail: '92 м³ · UAT SCG 9226', pages: 2, category: 'ТЕНТОВЫЙ ПОЛУПРИЦЕП' },
+  { slug: 'dump-semitrailer', title: 'Полуприцеп-самосвал', detail: '25–27 м³', pages: 2, category: 'САМОСВАЛ' },
+  { slug: 'cl-16-dump-trailer', title: 'Прицеп-самосвал CL 16', detail: '16 м³ · 20 т', pages: 2, category: 'САМОСВАЛ' },
+  { slug: 'grain-35', title: 'Полуприцеп-зерновоз', detail: '35 м³', pages: 2, category: 'ЗЕРНОВОЗ' },
+  { slug: 'container-carrier-3axle', title: 'Полуприцеп-контейнеровоз', detail: '3 оси', pages: 2, category: 'КОНТЕЙНЕРОВОЗ' },
+  { slug: 'container-carrier-7', title: 'Полуприцеп-контейнеровоз', detail: '30,6 т · 20/40 футов', pages: 2, category: 'КОНТЕЙНЕРОВОЗ' },
+  { slug: 'flatbed-container-carrier', title: 'Бортовой полуприцеп-контейнеровоз', detail: '26,9 т', pages: 2, category: 'КОНТЕЙНЕРОВОЗ' },
+  { slug: 'x200-chassis', title: 'Шасси JAC X200', detail: '147 л. с.', pages: 3, category: 'JAC X200' },
+  { slug: 'x200-bort', title: 'Бортовой JAC X200', detail: '147 л. с.', pages: 3, category: 'JAC X200' },
+  { slug: 'x200-furgon', title: 'Фургон JAC X200', detail: '147 л. с.', pages: 3, category: 'JAC X200' },
+  { slug: 'x200-tent', title: 'Тентованный JAC X200', detail: '147 л. с.', pages: 3, category: 'JAC X200' },
 ].map((item) => ({
   ...item,
   pdf: `/catalogs/${item.slug}.pdf`,
@@ -22,10 +22,10 @@ const leaflets = [
 }));
 
 const quickLinks = [
-  { title: 'Mahsulotlar katalogi', detail: 'Onlayn katalog', href: links.catalog, icon: 'catalog' },
+  { title: 'Каталог продукции', detail: 'Онлайн-каталог', href: links.catalog, icon: 'catalog' },
   { title: 'Instagram', detail: '@uzautotrailer_official', href: links.instagram, icon: 'instagram' },
-  { title: 'Rasmiy sayt', detail: 'uzautotrailer.uz', href: links.website, icon: 'website' },
-  { title: 'Telegram bot', detail: '@uatproductsbot', href: links.bot, icon: 'telegram' },
+  { title: 'Официальный сайт', detail: 'uzautotrailer.uz', href: links.website, icon: 'website' },
+  { title: 'Telegram-бот', detail: '@uatproductsbot', href: links.bot, icon: 'telegram' },
 ];
 
 function Icon({ name, size = 19 }) {
@@ -57,12 +57,12 @@ function Modal({ leaflet, onClose }) {
   }, [onClose]);
 
   return <div className="modal-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-    <section className="pdf-modal" role="dialog" aria-modal="true" aria-label={`${leaflet.title} varaqasi`}>
+    <section className="pdf-modal" role="dialog" aria-modal="true" aria-label={`Буклет: ${leaflet.title}`}>
       <header className="modal-header">
         <div className="modal-title"><span>{leaflet.category}</span><strong>{leaflet.title}</strong><small>{leaflet.detail}</small></div>
         <div className="modal-actions">
-          <a href={leaflet.pdf} target="_blank" rel="noreferrer" className="modal-open-link">Alohida oynada ochish <Icon name="arrow" size={14} /></a>
-          <button type="button" className="modal-close" onClick={onClose} aria-label="Yopish"><Icon name="close" size={18} /></button>
+          <a href={leaflet.pdf} target="_blank" rel="noreferrer" className="modal-open-link">Открыть в отдельном окне <Icon name="arrow" size={14} /></a>
+          <button type="button" className="modal-close" onClick={onClose} aria-label="Закрыть"><Icon name="close" size={18} /></button>
         </div>
       </header>
       <iframe className="pdf-viewer" src={`${leaflet.pdf}#view=FitH`} title={leaflet.title} />
@@ -75,24 +75,24 @@ function App() {
 
   return <div className="page-shell">
     <header className="topbar">
-      <a href="#top" className="brand" aria-label="UzAuto TRAILER bosh sahifa">
+      <a href="#top" className="brand" aria-label="Главная страница UzAuto TRAILER">
         <img src="/images/uat-logo.png" alt="UzAuto TRAILER" />
-        <span>MAHSULOTLAR<br />VA VARAQALAR</span>
+        <span>КАТАЛОГ<br />ПРОДУКЦИИ</span>
       </a>
-      <a href={links.website} target="_blank" rel="noreferrer" className="header-website">Rasmiy sayt <Icon name="arrow" size={14} /></a>
+      <a href={links.website} target="_blank" rel="noreferrer" className="header-website">Официальный сайт <Icon name="arrow" size={14} /></a>
     </header>
 
     <main id="top" className="main-content">
       <section className="intro">
         <div>
           <span className="eyebrow"><i /> UZAUTO TRAILER</span>
-          <h1>Mahsulotlar va varaqalar</h1>
-          <p>Varaqani tanlang — birinchi sahifasini ko‘ring yoki to‘liq katalogni oching.</p>
+          <h1>Каталог продукции</h1>
+          <p>Выберите буклет: посмотрите первую страницу или откройте полный PDF.</p>
         </div>
-        <a className="catalog-cta" href={links.catalog} target="_blank" rel="noreferrer">Onlayn katalog <Icon name="arrow" size={15} /></a>
+        <a className="catalog-cta" href={links.catalog} target="_blank" rel="noreferrer">Онлайн-каталог <Icon name="arrow" size={15} /></a>
       </section>
 
-      <nav className="quick-links" aria-label="Rasmiy havolalar">
+      <nav className="quick-links" aria-label="Официальные ссылки">
         {quickLinks.map((item) => <a className={`quick-link quick-${item.icon}`} href={item.href} key={item.title} target="_blank" rel="noreferrer">
           <span className="quick-icon"><Icon name={item.icon} size={20} /></span>
           <span className="quick-link-copy"><strong>{item.title}</strong><small>{item.detail}</small></span>
@@ -100,18 +100,18 @@ function App() {
         </a>)}
       </nav>
 
-      <section className="leaflets-section" aria-label="Mahsulot varaqalari">
-        <div className="leaflets-heading"><h2>Mahsulot varaqalari</h2><span>{leaflets.length} ta</span></div>
+      <section className="leaflets-section" aria-label="Буклеты продукции">
+        <div className="leaflets-heading"><h2>Буклеты продукции</h2><span>{leaflets.length} шт.</span></div>
         <div className="leaflet-grid">
-          {leaflets.map((leaflet, index) => <button className="leaflet-card" type="button" key={leaflet.slug} onClick={() => setSelectedLeaflet(leaflet)} aria-label={`${leaflet.title}, varaqani ochish`}>
-            <span className="leaflet-cover"><img src={leaflet.cover} alt={`${leaflet.title} varaqasining birinchi sahifasi`} loading={index > 7 ? 'lazy' : 'eager'} /><span className="cover-hint">Ko‘rish <Icon name="arrow" size={14} /></span></span>
-            <span className="leaflet-details"><span className="leaflet-category">{leaflet.category}</span><strong>{leaflet.title}</strong><span className="leaflet-meta">{leaflet.detail}<i />{leaflet.pages} sahifa</span></span>
+          {leaflets.map((leaflet, index) => <button className="leaflet-card" type="button" key={leaflet.slug} onClick={() => setSelectedLeaflet(leaflet)} aria-label={`${leaflet.title}, открыть буклет`}>
+            <span className="leaflet-cover"><img src={leaflet.cover} alt={`Первая страница буклета «${leaflet.title}»`} loading={index > 7 ? 'lazy' : 'eager'} /><span className="cover-hint">Смотреть <Icon name="arrow" size={14} /></span></span>
+            <span className="leaflet-details"><span className="leaflet-category">{leaflet.category}</span><strong>{leaflet.title}</strong><span className="leaflet-meta">{leaflet.detail}<i />{leaflet.pages} стр.</span></span>
           </button>)}
         </div>
       </section>
     </main>
 
-    <footer className="footer"><span>UzAuto TRAILER</span><span>Rasmiy mahsulot ma’lumotlari</span></footer>
+    <footer className="footer"><span>UzAuto TRAILER</span><span>Официальная информация о продукции</span></footer>
     {selectedLeaflet && <Modal leaflet={selectedLeaflet} onClose={() => setSelectedLeaflet(null)} />}
   </div>;
 }

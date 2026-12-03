@@ -1,29 +1,29 @@
-# UzAuto TRAILER marketing markazi
+# Маркетинговый центр UzAuto TRAILER
 
-React + Vite’da tayyorlangan, Vercel’ga joylash mumkin bo‘lgan marketing sahifasi.
+Сайт на React и Vite, готовый к размещению на Vercel.
 
-## Ishga tushirish
+## Запуск
 
-**`index.html` faylini ikki marta bosib ochmang.** React/Vite appni server orqali ishlatish kerak.
+**Не открывайте файл `index.html` двойным щелчком.** Для работы приложения нужен сервер разработки.
 
-Windows’da papkadagi `start-app.bat` faylini ikki marta bosing. Terminal ochilib, brauzerda appni ishga tushiradi. Terminal oynasini appdan foydalanayotgan paytda yopmang.
+В Windows дважды нажмите `start-app.bat`. Откроется терминал, а приложение запустится в браузере. Не закрывайте окно терминала, пока пользуетесь сайтом.
 
-Yoki terminalda:
+Или запустите команды в терминале:
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Mahsulot varaqalari
+## Буклеты продукции
 
-13 ta PDF `public/catalogs/` ichida, ularning birinchi sahifalari `public/catalog-previews/` ichida. Kartadagi muqovani bosganda PDF sayt ichidagi oynada ochiladi. Yangi varaqa qo‘shish uchun PDF va birinchi sahifa rasmini shu papkalarga joylab, `src/App.jsx` dagi `leaflets` ro‘yxatiga kiriting.
+13 PDF-файлов находятся в `public/catalogs/`, изображения первых страниц — в `public/catalog-previews/`. Нажмите на обложку, чтобы открыть PDF во встроенном окне сайта. Чтобы добавить буклет, поместите PDF и изображение его первой страницы в соответствующие папки и добавьте запись в список `leaflets` в `src/App.jsx`.
 
-## Vercel’ga joylash
+## Размещение на Vercel
 
-GitHub repozitoriyga push qiling va Vercel’da **New Project** orqali import qiling. Vite sozlamalari:
+Отправьте проект в репозиторий GitHub и импортируйте его в Vercel через **New Project**. Настройки Vite:
 
-- Build command: `npm run build`
-- Output directory: `dist`
+- команда сборки: `npm run build`
+- папка результата: `dist`
 
-`package.json` kerakli skriptlarni allaqachon o‘z ichiga oladi.
+Нужные команды уже указаны в `package.json`.
