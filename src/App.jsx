@@ -79,7 +79,6 @@ function App() {
         <img src="/images/uat-logo.png" alt="UzAuto TRAILER" />
         <span>КАТАЛОГ<br />ПРОДУКЦИИ</span>
       </a>
-      <a href={links.website} target="_blank" rel="noreferrer" className="header-website">Официальный сайт <Icon name="arrow" size={14} /></a>
     </header>
 
     <main id="top" className="main-content">
@@ -89,7 +88,6 @@ function App() {
           <h1>Каталог продукции</h1>
           <p>Выберите буклет: посмотрите первую страницу или откройте полный PDF.</p>
         </div>
-        <a className="catalog-cta" href={links.catalog} target="_blank" rel="noreferrer">Онлайн-каталог <Icon name="arrow" size={15} /></a>
       </section>
 
       <nav className="quick-links" aria-label="Официальные ссылки">
