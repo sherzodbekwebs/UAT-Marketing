@@ -22,10 +22,10 @@ const leaflets = [
 }));
 
 const quickLinks = [
-  { title: 'Каталог продукции', detail: 'Онлайн-каталог', href: links.catalog, icon: 'catalog' },
-  { title: 'Instagram', detail: '@uzautotrailer_official', href: links.instagram, icon: 'instagram' },
   { title: 'Официальный сайт', detail: 'uzautotrailer.uz', href: links.website, icon: 'website' },
+  { title: 'Instagram', detail: '@uzautotrailer_official', href: links.instagram, icon: 'instagram' },
   { title: 'Telegram-бот', detail: '@uatproductsbot', href: links.bot, icon: 'telegram' },
+  { title: 'Каталог продукции', detail: 'Онлайн-каталог', href: links.catalog, icon: 'catalog' },
 ];
 
 function Icon({ name, size = 19 }) {
