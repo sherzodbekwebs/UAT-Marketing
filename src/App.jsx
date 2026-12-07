@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { links } from './content.js';
 
 const leaflets = [
+  { slug: 'dump-semitrailer', title: 'Полуприцеп-самосвал', detail: '25–27 м³', pages: 2, category: 'САМОСВАЛ' },
+  { slug: 'tent-92m3-3axle', title: 'Тентованный полуприцеп', detail: '92 м³ · UAT SCG 9226', pages: 2, category: 'ТЕНТОВЫЙ ПОЛУПРИЦЕП' },
   { slug: 'tent-110-3', title: 'Тентованный полуприцеп', detail: '110 м³ · 3 оси', pages: 2, category: 'ТЕНТОВЫЙ ПОЛУПРИЦЕП' },
   { slug: 'tent-110-4', title: 'Тентованный полуприцеп', detail: '110 м³ · 4 оси', pages: 2, category: 'ТЕНТОВЫЙ ПОЛУПРИЦЕП' },
-  { slug: 'tent-92m3-3axle', title: 'Тентованный полуприцеп', detail: '92 м³ · UAT SCG 9226', pages: 2, category: 'ТЕНТОВЫЙ ПОЛУПРИЦЕП' },
-  { slug: 'dump-semitrailer', title: 'Полуприцеп-самосвал', detail: '25–27 м³', pages: 2, category: 'САМОСВАЛ' },
   { slug: 'cl-16-dump-trailer', title: 'Прицеп-самосвал CL 16', detail: '16 м³ · 20 т', pages: 2, category: 'САМОСВАЛ' },
   { slug: 'grain-35', title: 'Полуприцеп-зерновоз', detail: '35 м³', pages: 2, category: 'ЗЕРНОВОЗ' },
   { slug: 'container-carrier-3axle', title: 'Полуприцеп-контейнеровоз', detail: '3 оси', pages: 2, category: 'КОНТЕЙНЕРОВОЗ' },
